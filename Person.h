@@ -15,12 +15,20 @@ private:
     double finalMed;
 
 public:
-    // Constructors & Destructor (Rule of Three)
+    // Constructors and Destructor (Rule of Five)
     Person();
     Person(std::string n, std::string s, std::vector<int> hw, int ex);
-    Person(const Person& other);            // Copy Constructor
-    Person& operator=(const Person& other); // Copy Assignment Operator
-    ~Person();                              // Destructor
+
+    // Copy operations
+    Person(const Person& other);
+    Person& operator=(const Person& other);
+
+    // Move operations
+    Person(Person&& other) noexcept = default;
+    Person& operator=(Person&& other) noexcept = default;
+
+    // Destructor
+    ~Person();
 
     // Calculation Method
     void calculateGrades();
@@ -31,7 +39,7 @@ public:
     double getFinalAvg() const;
     double getFinalMed() const;
 
-    // Friend stream operators for I/O
+    // Friend stream operator for I/O
     friend std::ostream& operator<<(std::ostream& os, const Person& p);
 };
 

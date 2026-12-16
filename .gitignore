@@ -1,0 +1,13 @@
+# Compiled program
+student_calc
+
+# Generated student result files
+failed_students.txt
+passed_students.txt
+
+# Object files
+*.o
+
+# CMake build directories
+build/
+cmake-build*/
